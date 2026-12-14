@@ -113,6 +113,21 @@ h2{font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:900;line-height:1.15}
 .route li:last-child .n{background:var(--c);color:var(--bg);box-shadow:0 0 16px var(--c)}
 .route .t b{display:block;font-weight:700;line-height:1.3}
 .route .t span{font-size:.88rem;color:var(--muted)}
+/* demo video (thumbnail first, YouTube loads on click) */
+.media{display:grid;gap:14px}
+.vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 20px 60px -24px var(--c);background:#000}
+.vid button{all:unset;position:absolute;inset:0;cursor:pointer;display:grid;place-items:center;background-size:cover;background-position:center}
+.vid button::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,20,0) 40%,rgba(7,8,20,.85))}
+.vid .play{position:relative;width:72px;height:72px;border-radius:50%;background:var(--c);display:grid;place-items:center;box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 25%,transparent),0 0 40px var(--c);transition:transform .2s}
+.vid .play::after{content:'';margin-left:6px;border-left:22px solid var(--bg);border-top:14px solid transparent;border-bottom:14px solid transparent}
+.vid button:hover .play,.vid button:focus-visible .play{transform:scale(1.1)}
+.vid .vl{position:absolute;left:16px;bottom:12px;font-weight:700;color:#fff;text-shadow:0 1px 6px #000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.flow{display:flex;flex-wrap:wrap;gap:8px 4px;align-items:center;list-style:none;font-size:.9rem}
+.flow li{position:relative;padding:5px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 8%,transparent)}
+.flow li+li{margin-left:18px}
+.flow li+li::before{content:'→';position:absolute;left:-23px;width:18px;text-align:center;color:var(--c)}
+.flow li:last-child{background:var(--c);color:var(--bg);font-weight:700}
 
 /* more projects */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -262,7 +277,7 @@ const featured = [
     points:['OpenCV 偵測並校正棋盤，CNN / 模板比對辨識棋子','python-chess 追蹤狀態並檢查走法合法性','落子後用畫面驗證結果，被打斷時安全復原'],
     tech:['Python','PyTorch','OpenCV','Stockfish','PyAutoGUI'],
     route:[['螢幕擷取','MSS 截圖'],['棋盤偵測','OpenCV 校正'],['棋子辨識','CNN / 模板'],['走法規劃','本機 Stockfish'],['滑鼠操作','PyAutoGUI'],['視覺驗證','確認後進入下一步']] },
-  { name:'PPO-CounterPlay', kicker:'強化學習 · VR 專題研究', c:'var(--pink)', repo:'PPO-CounterPlay',
+  { name:'PPO-CounterPlay', kicker:'強化學習 · VR 專題研究', c:'var(--pink)', repo:'PPO-CounterPlay', video:'YM-i80nxZkI',
     desc:'從模仿到對抗：利用 VR 的視線與姿態資料，以模仿學習和強化學習訓練出能預測、並動態反制玩家意圖的物理驅動敵人 AI。',
     points:['BC、GAIL、PPO 分階段串接的訓練流程','自行設計觀測空間與獎勵函數','以自動化 Bot 玩家大量產生對抗資料'],
     tech:['Unity','ML-Agents','OpenXR','XR Toolkit','C#'],
@@ -272,7 +287,7 @@ const featured = [
     points:['LLM 負責規劃，Orchestrator 協調非同步作業','Blender 走 TCP Socket，Unity 走 MCP / Stdio','串接 Hyper3D Rodin 生成 3D 模型'],
     tech:['Python','C#','MCP','Blender bpy','Unity','OpenAI'],
     route:[['自然語言指令','使用者描述需求'],['LLM 規劃','拆解成工具任務'],['Hyper3D 生成','AI 產生模型'],['Blender 優化','網格處理、匯出 FBX'],['Unity 建場景','透過 MCP 操作編輯器'],['自動測試','讀取 Console 回報']] },
-  { name:'AI-VTuber', kicker:'對話 AI · 虛擬主播', c:'var(--pink)', repo:'AI-VTuber',
+  { name:'AI-VTuber', kicker:'對話 AI · 虛擬主播', c:'var(--pink)', repo:'AI-VTuber', video:'fIaVca4uE4M',
     desc:'會聊天、會說話、有表情的 AI 虛擬主播。Live2D 前端搭配 Python 後端，把對話、語音和情緒串成一條即時管線。',
     points:['依情緒分析結果驅動 Live2D 表情','ElevenLabs 即時語音合成','前後端整併為 monorepo，保留完整 commit 歷史'],
     tech:['TypeScript','Live2D SDK','Flask','OpenAI','ElevenLabs','Docker'],
@@ -300,7 +315,7 @@ const more = [
 ];
 
 const link = (u,t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
-const links = p => `<div class="links">${link(GH+p.repo,'原始碼 →')}${p.demo?link(p.demo,'線上試玩 ▶'):''}${p.extra?link(p.extra[1],p.extra[0]+' ▶'):''}</div>`;
+const links = p => `<div class="links">${link(GH+p.repo,'原始碼 →')}${p.video?link('https://youtu.be/'+p.video,'在 YouTube 觀看 ▶'):''}${p.demo?link(p.demo,'線上試玩 ▶'):''}${p.extra?link(p.extra[1],p.extra[0]+' ▶'):''}</div>`;
 document.getElementById('featured').innerHTML = featured.map(p => `
   <article class="feat" style="--c:${p.c}">
     <div>
@@ -311,7 +326,10 @@ document.getElementById('featured').innerHTML = featured.map(p => `
       <div class="tech">${p.tech.map(t=>`<span>${t}</span>`).join('')}</div>
       ${links(p)}
     </div>
-    <div class="route"><div class="cap">運作流程</div><ol>${p.route.map((r,i)=>`<li><span class="n">${i+1}</span><span class="t"><b>${r[0]}</b><span>${r[1]}</span></span></li>`).join('')}</ol></div>
+    ${p.video ? `<div class="media">
+      <div class="vid"><button type="button" data-yt="${p.video}" aria-label="播放 ${p.name} 示範影片" style="background-image:url(https://i.ytimg.com/vi/${p.video}/hqdefault.jpg)"><span class="play"></span><span class="vl">示範影片</span></button></div>
+      <ol class="flow">${p.route.map(r=>`<li>${r[0]}</li>`).join('')}</ol>
+    </div>` : `<div class="route"><div class="cap">運作流程</div><ol>${p.route.map((r,i)=>`<li><span class="n">${i+1}</span><span class="t"><b>${r[0]}</b><span>${r[1]}</span></span></li>`).join('')}</ol></div>`}
   </article>`).join('');
 document.getElementById('grid').innerHTML = more.map(p => `
   <article class="card" style="--c:${p.c}">
@@ -321,6 +339,17 @@ document.getElementById('grid').innerHTML = more.map(p => `
     ${links(p)}
   </article>`).join('');
 document.getElementById('nProj').textContent = featured.length + more.length;
+
+/* demo videos: swap thumbnail for the YouTube player on click */
+document.getElementById('featured').addEventListener('click', e => {
+  const b = e.target.closest('button[data-yt]'); if (!b) return;
+  const f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0';
+  f.title = b.getAttribute('aria-label');
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  b.replaceWith(f);
+});
 
 /* copy email */
 const copyBtn = document.getElementById('copy');

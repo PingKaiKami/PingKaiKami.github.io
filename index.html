@@ -123,11 +123,11 @@ h2{font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:900;line-height:1.15}
 .vid button:hover .play,.vid button:focus-visible .play{transform:scale(1.1)}
 .vid .vl{position:absolute;left:16px;bottom:12px;font-weight:700;color:#fff;text-shadow:0 1px 6px #000}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.flow{display:flex;flex-wrap:wrap;gap:8px 4px;align-items:center;list-style:none;font-size:.9rem}
-.flow li{position:relative;padding:5px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 8%,transparent)}
-.flow li+li{margin-left:18px}
-.flow li+li::before{content:'→';position:absolute;left:-23px;width:18px;text-align:center;color:var(--c)}
+.flow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;list-style:none;font-size:.85rem;counter-reset:st}
+.flow li{counter-increment:st;text-align:center;line-height:1.35;padding:8px 4px;border-radius:8px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 8%,transparent)}
+.flow li::before{content:counter(st);display:block;font-family:var(--latin);font-weight:900;font-size:.75rem;color:var(--c)}
 .flow li:last-child{background:var(--c);color:var(--bg);font-weight:700}
+.flow li:last-child::before{color:var(--bg)}
 
 /* more projects */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -170,6 +170,7 @@ footer{text-align:center;font-size:.85rem;color:var(--muted);padding:24px 16px;b
   nav ul li.opt{display:none}
   .steps div{font-size:12px;padding:8px 2px}
   .vbar .r{display:none}
+  .flow{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
